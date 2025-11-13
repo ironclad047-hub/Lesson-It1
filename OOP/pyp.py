@@ -26,15 +26,30 @@ class Tour:
         pass 
 
     def cancel_booking(self): #отменяет бронь, делает тур доступным
-        pass 
+        self._is_booked==True
+         
 
     def info(self): 
         pass 
 
-# class Client:
-# Атрибуты:
-# name — имя клиента;
-# balance — баланс клиента.
+class Client:
+    def __init__(self, name, balance):
+        self.name = name
+        self.balance = balance
+    
+    def pay(self, amount):
+        if amount <= self.balance:
+            self.balance -= amount
+            print(f"Ваш текущий баланс: {self.balance}")
+
+    def add_balance(self, amount):
+        if amount > 0:
+            self.balance -= amount
+            print(f"клиент {self.name} перевел {amount} сом.  баланс {self.balance}")
+  
+    def info(self):
+        return f"Клиент {self.name}: баланс {self.balance} сом"
+        
 
 # Методы:
 # pay(amount) — уменьшает баланс, если хватает денег;
